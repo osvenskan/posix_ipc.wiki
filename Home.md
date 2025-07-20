@@ -263,6 +263,8 @@ The *flags* specify whether you want to create a new queue or open an existing o
 *Max_message_size* defines the maximum size (in bytes) of a message.
 *Read* and *write* default to True. If *read/write* is False, calling `.receive()/.send()` on this object is not permitted. This doesn't affect other handles to the same queue.
 
+Please note the important caveats about the values [`QUEUE_MESSAGES_MAX_DEFAULT`](#queue_messages_max_default) and [`QUEUE_MESSAGE_SIZE_MAX_DEFAULT`](#queue_message_size_max_default).
+
 ### Instance Methods
 
 #### `send(message, [timeout = None, [priority = 0]])`
@@ -389,6 +391,6 @@ If you need to support Python < 2.7, try [posix_ipc version 0.9.9](https://pypi.
 
 This module is just a wrapper around the operating system's functions, so if the operating system doesn't provide a function, this module can't either. The POSIX Realtime Extensions (POSIX 1003.1b-1993) are, as the name implies, an extension to POSIX and so a platform can claim "*POSIX conformance*" and still not support any or all of the IPC functions.
 
-In general, modern Unix-based and Unix-like operating systems (including Linux, BSD variants, etc.) offer very good support. One glaring exception is Mac OS up to and including 15.4 (which is the most recent I've checked). Under Mac OS, message queues, `sem_getvalue()` and `sem_timedwait()` are not supported.
+In general, modern Unix-based and Unix-like operating systems (including Linux, BSD variants, etc.) offer very good support. One glaring exception is Mac OS up to and including 15.5 (which is the most recent I've checked as of July 2025). Under Mac OS, message queues, `sem_getvalue()` and `sem_timedwait()` are not supported.
 
 Windows doesn't provide any POSIX IPC support by default. It can be provided by other packages. It's been over a decade since I tested `posix_ipc`'s compatability with [Cygwin](http://www.cygwin.com/), but it worked then and probably still does. There may be other options to get POSIX IPC support under Windows (perhaps the Windows Subsystem for Linux), too. I haven't used Windows in many years, so I'm out of touch with that ecosystem and can't provide advice on it.
