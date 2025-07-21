@@ -8,6 +8,8 @@ This extension allows Python to interact with non-Python apps via IPC. If you wa
 
 The [source code for `posix_ipc` is on GitHub](https://github.com/osvenskan/posix_ipc/), along with [some sample code](#sample-code) and documentation, including [all of the changes in this version](history.md), information about [compiling/building](building.md), and more.
 
+Please use the mailing list (https://groups.io/g/python-posix-ipc/topics) for questions, comments, and discussion.
+
 You might be interested in the very similar module [`sysv_ipc` which provides Python access to IPC using System V semaphores, shared memory and message queues](https://github.com/osvenskan/sysv_ipc/). System V IPC has broader OS support, but many people find it less easy to use.
 
 # Module `posix_ipc` Documentation
@@ -36,7 +38,7 @@ These flags are used when creating IPC objects. All except `O_CREX` are bitwise 
 The operating system's memory page size, in bytes. It's probably a good idea to make shared memory segments some multiple of this size.
 
 > [!IMPORTANT]
-> This module constant is deprecated as of version 1.3.0. It will be removed a future version of `posix_ipc` (see https://github.com/osvenskan/posix_ipc/issues/81). The same value should be available via Python as `os.sysconf('SC_PAGE_SIZE')`.
+> `PAGE_SIZE` is deprecated as of version 1.3.0. It will be removed a future version of `posix_ipc` (see https://github.com/osvenskan/posix_ipc/issues/81). The same value should be available via Python as `os.sysconf('SC_PAGE_SIZE')`.
 
 #### `SEMAPHORE_TIMEOUT_SUPPORTED`
 
@@ -55,17 +57,17 @@ As far as I know, only macOS lacks support for `sem_getvalue()`.
 The maximum value that can be assigned to a semaphore.
 
 > [!IMPORTANT]
-> This module constant is deprecated as of version 1.3.0. It will be removed a future version of `posix_ipc` (see https://github.com/osvenskan/posix_ipc/issues/81). The same value should be available via Python as `os.sysconf('SC_SEM_VALUE_MAX')`.
+> `SEMAPHORE_VALUE_MAX` is deprecated as of version 1.3.0. It will be removed a future version of `posix_ipc` (see https://github.com/osvenskan/posix_ipc/issues/81). The same value should be available via Python as `os.sysconf('SC_SEM_VALUE_MAX')`.
 
 #### `MESSAGE_QUEUES_SUPPORTED`
 
-True if the underlying OS supports message queues, False otherwise. This is False under macOS; POSIX message queues are not supported there.
+True if the underlying OS supports message queues, False otherwise. (POSIX message queues are _not_ supported on macOS.)
 
 #### `QUEUE_MESSAGES_MAX_DEFAULT`
 
 The default value for a message queue's `max_messages` attribute. This can be quite small under Linux (e.g. 10) but is `LONG_MAX` on many other systems.
 
-`posix_ipc` sets this value at build time based on the best available information. However, since the maximum number of messages in a POSIX queue is configurable at run time (by users with adequate permissions) on most systems, `posix_ipc` can't guarantee that `QUEUE_MESSAGES_MAX_DEFAULT` is a good (or even valid) choice at run time. Users are encouraged to consider supplying their own value for the `max_messages` parameter when creating a `MessageQueue`.
+`posix_ipc` sets this value at build time based on the best available information. However, on most systems the maximum number of messages in a POSIX queue is configurable at run time (by users with adequate permissions), so `posix_ipc` can't guarantee that `QUEUE_MESSAGES_MAX_DEFAULT` is a good (or even valid) choice at run time. Users are encouraged to consider supplying their own value for the `max_messages` parameter when creating a `MessageQueue`.
 
 #### `QUEUE_MESSAGE_SIZE_MAX_DEFAULT`
 
